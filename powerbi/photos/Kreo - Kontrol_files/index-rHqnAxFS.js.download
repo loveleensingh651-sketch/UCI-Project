@@ -1,0 +1,2617 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/auth-pages-BUX4meRU.js","assets/vendor-react-21VrxsmU.js","assets/vendor-state-BCQU3qJI.js","assets/vendor-xstate-yIspmhPb.js","assets/vendor-router-DvzQETdX.js","assets/app-state-nWP5Q0VL.js","assets/driver-core-DD7B4WgP.js","assets/vendor-animations-DgQrFtfg.js","assets/vendor-firebase-CYejZ224.js","assets/vendor-yZuq292P.js","assets/Dashboard-CAYaDoua.js","assets/InitializeContent-VgRGtqlz.js","assets/PrivacyPolicy-D9ZErecN.js","assets/PublicPageLayout-I3Rk7acm.js","assets/TermsOfService-fcCXKY14.js","assets/CatchAllRedirect-DZraJLva.js","assets/daemon-transport-BLXdVhos.js"])))=>i.map(i=>d[i]);
+import { I as P, a8 as Oe, aH as A, ac as z, B as Ae, ap as ze, aG as I, V as T, C as V, H as M, at as ae, T as te, aD as Me, av as Be, ai as ce, a as U, aw as Fe, z as we, E as Ve, aq as je, aj as _, a5 as $e, a7 as He, L as se, o as ne, au as Ke, h as We, y as Ue, _ as L, A as Ge, ak as Ye, an as qe, a4 as Xe, ah as Ze, ae as Je, ag as Qe, a6 as et, ad as tt, aF as st, af as v, b as nt, S as it, p as rt, e as ot, c as at, a0 as ct, Z as lt, ab as dt, $ as ut, Y as ht, __tla as __tla_0 } from "./app-state-nWP5Q0VL.js";
+import { j as e, d as l, b as mt, R as le, c as pt } from "./vendor-react-21VrxsmU.js";
+import { L as Se, a as xt, O as gt, b as ft, u as ie, c as bt, R as vt, __tla as __tla_1 } from "./vendor-router-DvzQETdX.js";
+import { w as N, c as yt, z as Y, j as wt } from "./driver-core-DD7B4WgP.js";
+import { A as q, m as X } from "./vendor-animations-DgQrFtfg.js";
+import "./vendor-firebase-CYejZ224.js";
+import { b as jt, a as O } from "./vendor-xstate-yIspmhPb.js";
+import { S as St } from "./auth-pages-BUX4meRU.js";
+let sn, Ft, ge, Kt, tn, rn, Qs, At, Lt, on, en, nn;
+let __tla = Promise.all([
+  (() => {
+    try {
+      return __tla_0;
+    } catch {
+    }
+  })(),
+  (() => {
+    try {
+      return __tla_1;
+    } catch {
+    }
+  })()
+]).then(async () => {
+  const Ne = {
+    sm: {
+      container: "h-10 w-10",
+      icon: "h-5 w-5"
+    },
+    md: {
+      container: "h-12 w-12",
+      icon: "h-6 w-6"
+    },
+    lg: {
+      container: "h-16 w-16",
+      icon: "h-8 w-8"
+    },
+    responsive: {
+      container: "h-12 w-12",
+      icon: "h-6 w-6"
+    }
+  }, Nt = {
+    default: "rounded-2xl",
+    xl: "rounded-xl",
+    "2xl": "rounded-2xl"
+  }, Tt = {
+    up: {
+      hover: "hover:-translate-y-0.5",
+      active: "active:translate-y-0"
+    },
+    down: {
+      hover: "hover:translate-y-0.5",
+      active: "active:-translate-y-0"
+    },
+    left: {
+      hover: "hover:-translate-x-0.5",
+      active: "active:translate-x-0"
+    },
+    right: {
+      hover: "hover:translate-x-0.5",
+      active: "active:-translate-x-0"
+    },
+    none: {
+      hover: "",
+      active: ""
+    }
+  };
+  function kt(t, s, n) {
+    !t && !s && N.warn("IconButton: Either icon or children prop must be provided", {
+      operation: "IconButton",
+      errorCode: "ERR_ICONBUTTON_MISSING_CONTENT"
+    }), !s && !n && N.warn("IconButton: title or aria-label should be provided when using icon prop for accessibility", {
+      operation: "IconButton",
+      errorCode: "ERR_ICONBUTTON_MISSING_LABEL"
+    });
+  }
+  function Ct(t, s, n, i, r, o) {
+    const a = Ne[s], m = Nt[n], h = Tt[i], p = t === "glass" ? "panel-glass" : "bg-zinc-800/50", d = r ? "cursor-not-allowed opacity-50" : "";
+    return `focus-ring ${p} flex ${a.container} cursor-pointer items-center justify-center ${m} transition-colors duration-300 ease-in-out ${h.hover} hover:border-white/20 hover:bg-gray-600/60 ${h.active} ${d} ${o}`;
+  }
+  function Et(t, s) {
+    return t || Ne[s].icon;
+  }
+  let _t, K, Dt, It, de, Pt, Te, Rt, Ot, ue, zt, Mt, Bt, Vt, $t, Ht, G;
+  _t = ({ icon: t, size: s }) => e.jsx(P, {
+    icon: t,
+    size: typeof s == "number" ? s : "1.5rem",
+    color: "white",
+    className: "text-white"
+  });
+  K = ({ icon: t, children: s, onClick: n, className: i = "", size: r = "responsive", variant: o = "glass", hoverDirection: a = "up", disabled: m = false, title: h, iconSize: p, borderRadius: d = "default" }) => {
+    kt(t, s, h);
+    const u = Ct(o, r, d, a, m, i), y = Et(p, r), g = () => {
+      !m && n && n();
+    }, f = h || void 0;
+    return e.jsx("button", {
+      className: u,
+      onClick: g,
+      disabled: m,
+      title: h,
+      "aria-label": f,
+      "data-variant": o,
+      type: "button",
+      children: s || t && e.jsx(_t, {
+        icon: t,
+        size: y
+      })
+    });
+  };
+  Dt = ({ onClick: t, className: s = "", title: n = "Go Back" }) => e.jsx(K, {
+    icon: "ion:chevron-back",
+    onClick: t,
+    size: "md",
+    hoverDirection: "left",
+    borderRadius: "2xl",
+    title: n,
+    className: s
+  });
+  It = ({ logoSrc: t = "/logos/kreo-logo.svg", className: s = "", onClick: n }) => {
+    const i = (o) => {
+      const a = o.currentTarget;
+      a.src = "/logos/kreo-logo.svg";
+    }, r = e.jsxs("span", {
+      className: `inline-flex items-center gap-[0.25em] text-4xl/none transition-all duration-300 hover:scale-105 hover:brightness-130 ${n ? "cursor-pointer" : ""} ${s}`,
+      children: [
+        e.jsx("img", {
+          src: t,
+          alt: "Kreo",
+          className: "h-[0.8em] w-auto shrink-0 object-contain brightness-110",
+          onError: i
+        }),
+        e.jsx("span", {
+          className: "font-extrabold whitespace-nowrap text-white",
+          children: "Kontrol"
+        })
+      ]
+    });
+    return n ? e.jsx("button", {
+      type: "button",
+      onClick: n,
+      className: "inline-flex",
+      "aria-label": "Go to Kreo Kontrol home",
+      children: r
+    }) : r;
+  };
+  de = (t) => t != null && Object.keys(t).length > 0;
+  Pt = (t) => {
+    const s = t?.capabilities.keyRemapping, n = t?.capabilities.controlSurface?.controls.some((o) => o.features.remappable) ?? false, i = (s?.keyCount ?? 0) > 0, r = s?.categories?.some((o) => o.options.length > 0) ?? false;
+    return n || i || r;
+  };
+  Lt = (t) => {
+    const s = t?.capabilities;
+    if (!s) return false;
+    const n = de(s.sleep?.timers), i = Oe(s.reportRate).length > 0, r = s.debounce !== void 0 || s.debounceOptions !== void 0, o = de(s.osMode), a = s.supportsWindowsLock === true, m = s.lighting !== void 0;
+    return n || i || r || o || a || m;
+  };
+  Te = (t) => t?.capabilities.dpi !== void 0;
+  Rt = (t) => Te(t) && (t?.state.dpi?.stages.length ?? 0) > 0;
+  Ot = (t) => t?.capabilities.sensor !== void 0 || t?.capabilities.reportRate !== void 0;
+  ue = (t) => t?.capabilities.deviceCategory ?? null;
+  At = (t) => ({
+    deviceType: ue(t),
+    hasDpi: Te(t),
+    hasDpiStages: Rt(t),
+    hasKeys: Pt(t),
+    hasSensorTab: Ot(t),
+    hasLighting: t?.capabilities.lighting !== void 0,
+    hasKeyboardFeatures: ue(t) === "keyboard" ? Lt(t) : false
+  });
+  Qs = (t) => t.hasDpi ? "dpi" : t.hasKeys ? "keys" : t.hasSensorTab ? "sensor" : t.hasLighting ? "lighting" : null;
+  zt = [
+    {
+      id: "home",
+      label: "Home",
+      shortLabel: "Home",
+      icon: "material-symbols:home-outline-rounded"
+    },
+    {
+      id: "dpi",
+      label: "DPI Settings",
+      shortLabel: "DPI",
+      icon: "mdi:gauge"
+    },
+    {
+      id: "keys",
+      label: "Key Remapping",
+      shortLabel: "Keys",
+      icon: "ic:baseline-keyboard"
+    },
+    {
+      id: "sensor",
+      label: "Sensor Settings",
+      shortLabel: "Sensor",
+      icon: "mdi:radar"
+    },
+    {
+      id: "lighting",
+      label: "Lighting",
+      shortLabel: "Lighting",
+      icon: "mdi:palette"
+    },
+    {
+      id: "features",
+      label: "Features",
+      shortLabel: "Features",
+      icon: "material-symbols:extension"
+    }
+  ];
+  Mt = ({ activeTab: t = "home", onTabChange: s, className: n = "" }) => {
+    const [i, r] = l.useState(typeof window < "u" ? window.innerWidth : 1440);
+    l.useEffect(() => {
+      const u = () => r(window.innerWidth);
+      return window.addEventListener("resize", u), () => window.removeEventListener("resize", u);
+    }, []);
+    const o = A((u) => At(u), z), a = l.useMemo(() => zt.filter((u) => u.id === "home" ? true : o.deviceType === "keyboard" ? u.id === "keys" ? o.hasKeys : u.id === "lighting" ? o.hasLighting : u.id === "features" ? o.hasKeyboardFeatures : false : o.deviceType === "mouse" ? u.id === "dpi" ? o.hasDpi : u.id === "keys" ? o.hasKeys : u.id === "sensor" ? o.hasSensorTab : u.id === "lighting" ? o.hasLighting : false : false), [
+      o
+    ]);
+    l.useEffect(() => {
+      t !== "home" && !a.some((u) => u.id === t) && (N.warn("Active tab is not supported by this device", {
+        operation: "NavigationTabs.activeTabGuard",
+        tabId: t
+      }), s?.("home"));
+    }, [
+      t,
+      a,
+      s
+    ]);
+    const m = (u) => i <= 1440 ? u.shortLabel : u.label, h = (u) => {
+      if (!a.find((g) => g.id === u)) {
+        N.warn("Tab is not supported by this device", {
+          operation: "handleTabClick",
+          tabId: u
+        });
+        return;
+      }
+      s?.(u);
+    }, p = l.useRef([]), d = (u, y) => {
+      if (u.key !== "ArrowLeft" && u.key !== "ArrowRight") return;
+      u.preventDefault();
+      const g = u.key === "ArrowRight" ? (y + 1) % a.length : (y - 1 + a.length) % a.length, f = a[g];
+      f && (s?.(f.id), p.current[g]?.focus());
+    };
+    return e.jsx("div", {
+      role: "tablist",
+      "aria-label": "Settings panels",
+      className: `panel-glass flex w-full items-center justify-center gap-2.5 rounded-2xl p-2.5 transition-colors duration-300 ${n}`,
+      children: a.map((u, y) => {
+        const g = t === u.id;
+        return e.jsxs("button", {
+          ref: (f) => {
+            p.current[y] = f;
+          },
+          type: "button",
+          role: "tab",
+          tabIndex: g ? 0 : -1,
+          "aria-selected": g,
+          "aria-label": m(u),
+          className: `focus-ring flex h-14 min-w-0 flex-1 cursor-pointer items-center justify-center gap-3 rounded-xl p-4 transition-colors duration-300 ${g ? "bg-brand" : "bg-zinc-800 hover:bg-zinc-700"}`,
+          onClick: () => h(u.id),
+          onKeyDown: (f) => d(f, y),
+          children: [
+            e.jsx(P, {
+              icon: u.icon,
+              className: "size-6 shrink-0 text-white",
+              size: 24,
+              color: "white"
+            }),
+            e.jsx("span", {
+              className: "truncate text-base font-semibold text-white text-white",
+              children: m(u)
+            })
+          ]
+        }, u.id);
+      })
+    });
+  };
+  Bt = {
+    danger: {
+      confirmButton: "flex-1 rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50",
+      iconColor: "text-red-400"
+    },
+    default: {
+      confirmButton: "flex-1 rounded-lg bg-brand px-4 py-2 font-medium text-white transition-colors hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-50",
+      iconColor: "text-brand"
+    }
+  };
+  Ft = ({ isOpen: t, onClose: s, onConfirm: n, title: i, message: r, confirmLabel: o = "Confirm", cancelLabel: a = "Cancel", variant: m = "danger", loading: h = false, confirmDisabled: p = false, error: d, icon: u, className: y = "" }) => {
+    const g = Bt[m], f = m === "danger" ? "material-symbols:warning" : u, E = () => {
+      !h && !p && n();
+    };
+    return e.jsx(q, {
+      children: t && e.jsx(Ae, {
+        zIndexClass: "z-10000",
+        onClick: s,
+        children: e.jsxs(X.div, {
+          initial: {
+            scale: 0.95,
+            opacity: 0
+          },
+          animate: {
+            scale: 1,
+            opacity: 1
+          },
+          exit: {
+            scale: 0.95,
+            opacity: 0
+          },
+          transition: {
+            duration: 0.2
+          },
+          className: `w-96 rounded-2xl border border-white/10 bg-zinc-800/95 p-6 backdrop-blur-md ${y}`,
+          onClick: (x) => x.stopPropagation(),
+          children: [
+            f && e.jsxs("div", {
+              className: "mb-4 flex items-center gap-3",
+              children: [
+                e.jsx(P, {
+                  icon: f,
+                  className: `size-6 ${g.iconColor}`
+                }),
+                e.jsx("h3", {
+                  className: "text-lg font-semibold text-white",
+                  children: i
+                })
+              ]
+            }),
+            !f && e.jsx("h3", {
+              className: "mb-4 text-lg font-semibold text-white",
+              children: i
+            }),
+            e.jsx("p", {
+              className: "mb-6 text-base text-white/80",
+              children: r
+            }),
+            d && e.jsx("div", {
+              className: "mb-4 text-sm text-red-400",
+              children: d
+            }),
+            e.jsxs("div", {
+              className: "flex gap-3",
+              children: [
+                e.jsx("button", {
+                  type: "button",
+                  className: "flex-1 rounded-lg border border-white/20 bg-transparent px-4 py-2 font-medium text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50",
+                  onClick: s,
+                  disabled: h,
+                  children: a
+                }),
+                e.jsx("button", {
+                  type: "button",
+                  "data-variant": m,
+                  className: g.confirmButton,
+                  onClick: E,
+                  disabled: h || p,
+                  children: h ? e.jsxs("span", {
+                    className: "flex items-center justify-center gap-2",
+                    children: [
+                      e.jsx("div", {
+                        className: "size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                      }),
+                      "Processing..."
+                    ]
+                  }) : o
+                })
+              ]
+            })
+          ]
+        })
+      }, "confirm-dialog-backdrop")
+    });
+  };
+  Vt = ({ battery: t, className: s = "" }) => {
+    const n = t.level ?? 0, i = t.charging ?? false, r = yt(n, 0, 100), a = r / 100 * 34, m = l.useMemo(() => r <= 20 ? "#e01b24" : r <= 50 ? "#eebb00" : "#2ec27e", [
+      r
+    ]), h = l.useId(), p = `bolt-mask-${h}`, d = `heavy-bolt-${h}`;
+    return e.jsxs("svg", {
+      viewBox: "0 0 48 24",
+      className: `block ${s}`,
+      style: {
+        overflow: "visible"
+      },
+      preserveAspectRatio: "xMidYMid meet",
+      children: [
+        e.jsxs("defs", {
+          children: [
+            e.jsx("path", {
+              id: d,
+              d: "M30 2 L16 13 H24 L18 22 L32 11 H24 L30 2 Z"
+            }),
+            e.jsxs("mask", {
+              id: p,
+              children: [
+                e.jsx("rect", {
+                  width: "100%",
+                  height: "100%",
+                  fill: "white"
+                }),
+                i && e.jsx("use", {
+                  href: `#${d}`,
+                  fill: "black",
+                  stroke: "black",
+                  strokeWidth: "3.5",
+                  strokeLinejoin: "round"
+                })
+              ]
+            })
+          ]
+        }),
+        e.jsx("rect", {
+          x: "2",
+          y: "2",
+          width: "40",
+          height: "20",
+          fill: "none",
+          stroke: "#9e9e9e",
+          strokeWidth: "2.5",
+          rx: "3",
+          strokeLinecap: "round",
+          mask: `url(#${p})`
+        }),
+        e.jsx("path", {
+          d: "M44 8 h1 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-1 z",
+          fill: "#9e9e9e"
+        }),
+        e.jsx("rect", {
+          x: "5",
+          y: "5",
+          width: a,
+          height: "14",
+          rx: "1.5",
+          fill: m,
+          mask: `url(#${p})`,
+          style: {
+            transition: "width 0.4s cubic-bezier(0.22, 1, 0.36, 1), fill 0.4s ease"
+          }
+        }),
+        e.jsx("use", {
+          href: `#${d}`,
+          fill: "#ffffff",
+          style: {
+            transformOrigin: "center center",
+            opacity: i ? 1 : 0,
+            transform: i ? "scale(1)" : "scale(0.5)",
+            transition: "all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)"
+          }
+        })
+      ]
+    });
+  };
+  $t = (t) => {
+    const s = ze((n) => {
+      if (!n) return null;
+      const i = n.capabilities;
+      if (!i.battery) return null;
+      const r = n.state;
+      if (!r.battery) return null;
+      const o = !!(i.battery.reportsCharging ?? i.battery.reports_charging);
+      return {
+        level: r.battery.levelPercent,
+        charging: o ? r.battery.charging : false
+      };
+    }, z);
+    return s ? e.jsx(Vt, {
+      ...t,
+      battery: s
+    }) : null;
+  };
+  Ht = {
+    sm: {
+      container: "h-5 w-10",
+      indicator: "h-5 w-5",
+      translate: "translate-x-5"
+    },
+    md: {
+      container: "h-7 w-16",
+      indicator: "h-7 w-7",
+      translate: "translate-x-9"
+    },
+    lg: {
+      container: "h-9 w-20",
+      indicator: "h-9 w-9",
+      translate: "translate-x-11"
+    }
+  };
+  Kt = ({ checked: t, onToggle: s, disabled: n = false, label: i, className: r = "", size: o = "md" }) => {
+    const a = Ht[o], m = () => {
+      n || s();
+    }, h = (u) => {
+      n || (u.key === "Enter" || u.key === " ") && (u.preventDefault(), s());
+    }, p = `focus-ring relative ${a.container} cursor-pointer rounded-full transition-colors ${t ? "bg-brand" : "bg-zinc-800"} ${n ? "cursor-not-allowed opacity-50" : ""}`, d = e.jsx("div", {
+      className: `absolute ${a.indicator} rounded-full transition-[colors,transform] duration-200 ${t ? `${a.translate} bg-white` : "translate-x-0 bg-zinc-300"}`
+    });
+    return i ? e.jsxs("div", {
+      className: `flex items-center justify-between py-1.5 ${r}`,
+      children: [
+        e.jsx("span", {
+          className: "text-xl text-zinc-300",
+          children: i
+        }),
+        e.jsx("div", {
+          className: p,
+          onClick: m,
+          onKeyDown: h,
+          role: "switch",
+          "aria-checked": t,
+          "aria-disabled": n,
+          "aria-label": i,
+          tabIndex: n ? -1 : 0,
+          children: d
+        })
+      ]
+    }) : e.jsx("div", {
+      className: `${p} ${r}`,
+      onClick: m,
+      onKeyDown: h,
+      role: "switch",
+      "aria-checked": t,
+      "aria-disabled": n,
+      tabIndex: n ? -1 : 0,
+      children: d
+    });
+  };
+  G = {
+    analytics: {
+      label: "Usage analytics",
+      description: "Which features get used, plus connection and configuration events."
+    },
+    diagnostics: {
+      label: "Crash reports",
+      description: "Error details and recent app activity when something goes wrong, so we can fix it."
+    },
+    sessionRecording: {
+      label: "Session replay after an error",
+      description: "A five-minute screen recording after an error, so support can see what went wrong."
+    }
+  };
+  function Wt({ onChange: t, defaultExpanded: s = false }) {
+    const [n, i] = l.useState(s), r = I((d) => d.analytics), o = I((d) => d.diagnostics), a = I((d) => d.sessionRecording), m = I((d) => d.setScope), h = {
+      analytics: r,
+      diagnostics: o,
+      sessionRecording: a
+    }, p = V.filter((d) => h[d] === "granted").length;
+    return e.jsxs(T, {
+      gap: 0,
+      children: [
+        e.jsxs("button", {
+          type: "button",
+          onClick: () => i((d) => !d),
+          "aria-expanded": n,
+          "aria-controls": "privacy-settings-content",
+          "aria-label": `Privacy and data, ${p} of ${V.length} enabled`,
+          className: "focus-ring flex w-full cursor-pointer items-center justify-between gap-2 rounded-md text-left",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-normal text-zinc-300",
+              children: "Privacy and data"
+            }),
+            e.jsxs(M, {
+              gap: 2,
+              align: "center",
+              children: [
+                e.jsxs("span", {
+                  className: "text-sm whitespace-nowrap text-white/40",
+                  children: [
+                    p,
+                    " of ",
+                    V.length,
+                    " on"
+                  ]
+                }),
+                e.jsx(P, {
+                  icon: n ? "mdi:chevron-up" : "mdi:chevron-down",
+                  className: "size-5 shrink-0 text-zinc-300"
+                })
+              ]
+            })
+          ]
+        }),
+        e.jsx(q, {
+          initial: false,
+          children: n && e.jsx(X.div, {
+            id: "privacy-settings-content",
+            initial: {
+              opacity: 0,
+              height: 0
+            },
+            animate: {
+              opacity: 1,
+              height: "auto"
+            },
+            exit: {
+              opacity: 0,
+              height: 0
+            },
+            transition: {
+              duration: 0.25,
+              ease: [
+                0.25,
+                0.8,
+                0.25,
+                1
+              ]
+            },
+            className: "overflow-hidden",
+            children: e.jsxs(T, {
+              gap: 4,
+              className: "pt-4",
+              children: [
+                V.map((d) => e.jsxs(T, {
+                  gap: 1,
+                  children: [
+                    e.jsx(Kt, {
+                      size: "sm",
+                      label: G[d].label,
+                      checked: h[d] === "granted",
+                      onToggle: () => {
+                        m(d, h[d] === "granted" ? "denied" : "granted"), t?.();
+                      }
+                    }),
+                    e.jsx("span", {
+                      className: "text-sm text-white/40",
+                      children: G[d].description
+                    })
+                  ]
+                }, d)),
+                e.jsxs(Se, {
+                  to: "/privacy",
+                  className: "focus-ring flex items-center gap-2 rounded-md text-base text-purple-300 transition-colors hover:text-purple-200",
+                  children: [
+                    e.jsx(P, {
+                      icon: "solar:shield-check-linear",
+                      className: "size-5"
+                    }),
+                    "Privacy policy"
+                  ]
+                })
+              ]
+            })
+          }, "privacy-settings-content")
+        })
+      ]
+    });
+  }
+  let Ut, Gt, Yt, qt, he, Xt, Zt, Jt, Qt, $, ee, ke, es;
+  Ut = ({ isEnabled: t, isLoading: s, hasError: n, errorMessage: i, onToggle: r }) => {
+    const o = t ? "bg-purple-500" : "bg-zinc-800", a = s ? "cursor-not-allowed opacity-50" : "", m = t ? "text-white" : "text-gray-200";
+    return e.jsxs(T, {
+      gap: 2,
+      children: [
+        e.jsxs("div", {
+          className: "flex h-6 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-normal text-zinc-300",
+              children: "Long distance mode"
+            }),
+            e.jsx("button", {
+              type: "button",
+              role: "checkbox",
+              "aria-checked": t,
+              "aria-label": "Long distance mode",
+              className: `flex size-6 cursor-pointer items-center justify-center rounded-sm transition-colors duration-300 ${o} ${a}`,
+              onClick: s ? void 0 : r,
+              onKeyDown: (h) => {
+                !s && (h.key === "Enter" || h.key === " ") && (h.preventDefault(), r());
+              },
+              disabled: s,
+              children: s ? e.jsx("div", {
+                className: "size-3 animate-spin rounded-full border-2 border-white/30 border-t-white"
+              }) : e.jsx(P, {
+                icon: "material-symbols:check",
+                className: `h-2.5 w-3 ${m}`
+              })
+            })
+          ]
+        }),
+        n && i && e.jsx("div", {
+          className: "text-sm text-red-400",
+          children: i
+        })
+      ]
+    });
+  };
+  Gt = ({ isOpen: t, onClose: s, onLogout: n }) => {
+    const [i, r] = l.useState(typeof Notification < "u" && Notification.permission === "granted"), [o, a] = l.useState(false), [m, h] = l.useState(null), p = async () => {
+      a(true), h(null);
+      try {
+        i ? (await we("user_opt_out"), r(false)) : (await Ve(), r(true));
+      } catch (d) {
+        h(d instanceof Error ? d.message : "Push failed");
+      } finally {
+        a(false);
+      }
+    };
+    return e.jsx(q, {
+      children: t && e.jsxs(X.div, {
+        initial: {
+          opacity: 0,
+          y: -10,
+          scale: 0.95
+        },
+        animate: {
+          opacity: 1,
+          y: 0,
+          scale: 1
+        },
+        exit: {
+          opacity: 0,
+          y: -10,
+          scale: 0.95
+        },
+        transition: {
+          duration: 0.3,
+          ease: [
+            0.25,
+            0.8,
+            0.25,
+            1
+          ]
+        },
+        className: "panel-glass absolute top-[calc(100%+0.6rem)] right-0 z-9999 min-h-36 w-72 overflow-hidden rounded-3xl p-4",
+        children: [
+          e.jsxs("button", {
+            type: "button",
+            className: "group mb-3 flex min-h-14 w-64 cursor-pointer items-center gap-5 rounded-2xl bg-zinc-800 px-5 py-3 transition-all duration-300 hover:translate-x-0.5 hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-60",
+            onClick: p,
+            disabled: o,
+            children: [
+              e.jsx(P, {
+                icon: i ? "solar:bell-bold" : "solar:bell-off-linear",
+                className: "size-6 p-0.5 text-purple-300"
+              }),
+              e.jsx("span", {
+                className: "flex-1 text-left text-base font-semibold text-white",
+                children: "Notifications"
+              }),
+              e.jsx("span", {
+                className: "text-sm text-white/60",
+                children: o ? "..." : i ? "On" : "Off"
+              })
+            ]
+          }),
+          m && e.jsx("div", {
+            className: "mb-3 px-2 text-sm text-red-400",
+            children: m
+          }),
+          e.jsxs("div", {
+            className: "group flex h-14 w-64 cursor-pointer items-center gap-5 rounded-2xl bg-zinc-800 px-5 transition-all duration-300 hover:translate-x-0.5 hover:bg-zinc-700",
+            onClick: () => {
+              n?.(), s();
+            },
+            children: [
+              e.jsx(P, {
+                icon: "solar:logout-2-linear",
+                className: "size-6 p-0.5 text-red-500"
+              }),
+              e.jsx("span", {
+                className: "flex-1 text-left text-base font-semibold text-red-500",
+                children: "Logout"
+              })
+            ]
+          })
+        ]
+      })
+    });
+  };
+  Yt = () => {
+    const { deviceName: t, firmwareVersion: s } = A((n) => ({
+      deviceName: n?.deviceName ?? null,
+      firmwareVersion: n?.firmwareVersion ?? null
+    }), z);
+    return e.jsxs(T, {
+      gap: 6,
+      children: [
+        e.jsx("div", {
+          className: "m-0 text-xl font-normal text-zinc-300",
+          children: "Device information"
+        }),
+        t != null && e.jsxs("div", {
+          className: "flex h-7 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-medium text-white/30",
+              children: "Device ID"
+            }),
+            e.jsx("span", {
+              className: "text-xl font-medium text-white",
+              children: t
+            })
+          ]
+        }),
+        e.jsxs("div", {
+          className: "flex h-7 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-medium text-white/30",
+              children: "Firmware version"
+            }),
+            e.jsx("span", {
+              className: "text-xl font-medium text-white",
+              children: s || "--"
+            })
+          ]
+        })
+      ]
+    });
+  };
+  qt = () => {
+    const { firmwareVersion: t, dongleVersion: s, sensorName: n } = A((i) => ({
+      firmwareVersion: i?.firmwareVersion ?? null,
+      dongleVersion: i?.dongleVersion ?? null,
+      sensorName: i?.capabilities.sensor?.sensorName ?? null
+    }), z);
+    return e.jsxs(T, {
+      gap: 6,
+      children: [
+        e.jsx("div", {
+          className: "m-0 text-xl font-normal text-zinc-300",
+          children: "Device information"
+        }),
+        n != null && e.jsxs("div", {
+          className: "flex h-7 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-medium text-white/30",
+              children: "Sensor"
+            }),
+            e.jsx("span", {
+              className: "text-xl font-medium text-white",
+              children: n
+            })
+          ]
+        }),
+        s != null && e.jsxs("div", {
+          className: "flex h-7 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-medium text-white/30",
+              children: "Receiver version"
+            }),
+            e.jsx("span", {
+              className: "text-xl font-medium text-white",
+              children: s
+            })
+          ]
+        }),
+        t != null && e.jsxs("div", {
+          className: "flex h-7 items-center justify-between",
+          children: [
+            e.jsx("span", {
+              className: "text-xl font-medium text-white/30",
+              children: "USB version"
+            }),
+            e.jsx("span", {
+              className: "text-xl font-medium text-white",
+              children: t
+            })
+          ]
+        })
+      ]
+    });
+  };
+  he = (t) => typeof t == "string" && t.trim().length > 0;
+  Xt = () => {
+    const t = A((s) => {
+      if (!s) return "hidden";
+      const n = he(s.firmwareVersion), i = he(s.dongleVersion);
+      return s.protocol === "rongyuan" && n ? "firmware-only" : !n && !i ? "hidden" : "receiver-and-usb";
+    });
+    return t === "hidden" ? null : t === "firmware-only" ? e.jsx(Yt, {}) : e.jsx(qt, {});
+  };
+  Zt = ({ connected: t, isLoading: s, onClick: n }) => e.jsx("div", {
+    className: "mt-auto pt-2",
+    children: e.jsx(U, {
+      className: "w-full text-base font-medium transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0",
+      variant: "destructive",
+      onClick: n,
+      disabled: !t || s,
+      isLoading: s,
+      leftIcon: e.jsx(P, {
+        icon: "material-symbols:restart-alt",
+        className: "inline size-5"
+      }),
+      children: "Factory Reset"
+    })
+  });
+  Jt = ({ isOpen: t, onTabChange: s, onClose: n }) => {
+    const { applyFactoryReset: i, applyLongDistance: r } = Me(), o = Be(), { supportsLongDistance: a, supportsFactoryReset: m, longDistanceMode: h } = A((w) => ({
+      supportsLongDistance: w?.capabilities?.longDistance ?? false,
+      supportsFactoryReset: w?.capabilities?.supportsFactoryReset === true,
+      longDistanceMode: w?.state?.longDistanceEnabled ?? false
+    }), z), [p, d] = l.useState(false), { state: u, execute: y } = ce({
+      onSuccess: () => {
+      },
+      onError: (w) => {
+        N.error("Error toggling long distance mode", Y(w), {
+          operation: "toggleLongDistanceMode"
+        });
+      }
+    }), g = async () => {
+      await y(async () => r({
+        enabled: !h
+      }));
+    }, { state: f, execute: E } = ce({
+      onSuccess: () => {
+        n?.(), d(false), s?.("home"), Fe.getState().invalidateAllLayers();
+      },
+      onError: (w) => {
+        N.error("Factory reset failed", new Error(w), {
+          operation: "factoryReset"
+        });
+      }
+    }), x = async () => {
+      await E(async () => i({
+        confirm: true
+      }));
+    };
+    return e.jsxs(q, {
+      children: [
+        t && e.jsx(X.div, {
+          initial: {
+            opacity: 0,
+            scale: 0.96
+          },
+          animate: {
+            opacity: 1,
+            scale: 1
+          },
+          exit: {
+            opacity: 0,
+            scale: 0.96
+          },
+          transition: {
+            duration: 0.2,
+            ease: [
+              0.25,
+              0.8,
+              0.25,
+              1
+            ]
+          },
+          style: {
+            transformOrigin: "top right"
+          },
+          className: "panel-glass custom-scrollbar absolute top-[calc(100%+10px)] right-0 z-9999 max-h-[70vh] w-72 overflow-y-auto rounded-xl px-6 py-8",
+          children: e.jsxs(T, {
+            className: "h-full",
+            gap: 8,
+            children: [
+              e.jsx("div", {
+                children: e.jsx("h3", {
+                  className: "m-0 text-left text-3xl font-semibold text-white",
+                  children: "Settings"
+                })
+              }),
+              a && e.jsx(T, {
+                gap: 6,
+                children: e.jsx(Ut, {
+                  isEnabled: h,
+                  isLoading: u.loading,
+                  hasError: !!u.error,
+                  errorMessage: u.error,
+                  onToggle: g
+                })
+              }),
+              e.jsx(Xt, {}),
+              e.jsx(Wt, {}),
+              m && e.jsx(Zt, {
+                connected: o,
+                isLoading: f.loading,
+                onClick: () => d(true)
+              })
+            ]
+          })
+        }, "settings-dropdown"),
+        e.jsx(Ft, {
+          isOpen: m && p,
+          onClose: () => d(false),
+          onConfirm: x,
+          title: "Factory Reset",
+          message: "This will reset ALL device settings to factory defaults. This action cannot be undone. Are you sure you want to continue?",
+          confirmLabel: "Reset",
+          cancelLabel: "Cancel",
+          variant: "danger",
+          loading: f.loading,
+          confirmDisabled: !o,
+          error: f.error || void 0
+        })
+      ]
+    });
+  };
+  Qt = ({ onSettings: t, onProfile: s, onLogout: n, className: i = "", showProfileDropdown: r, showSettingsDropdown: o, onProfileDropdownChange: a, onSettingsDropdownChange: m, onTabChange: h }) => {
+    const p = ae({
+      externalOpen: r,
+      onOpenChange: a
+    }), d = ae({
+      externalOpen: o,
+      onOpenChange: m
+    }), u = A((D) => {
+      if (!D?.capabilities?.battery || !D.state?.battery) return null;
+      const S = D.capabilities.battery, k = !!(S.reportsCharging ?? S.reports_charging);
+      return {
+        level: D.state.battery.levelPercent,
+        charging: k ? D.state.battery.charging : false,
+        reportsCharging: k
+      };
+    }, z), [y, g] = l.useState(false), f = l.useRef(null), E = !!u, x = u?.level ?? 0, w = u?.reportsCharging ? u.charging ? "Charging" : "Discharging" : "Not reported";
+    return e.jsxs(M, {
+      className: `min-w-0 ${i}`,
+      gap: 2.5,
+      align: "center",
+      children: [
+        E && e.jsx(te, {
+          isVisible: y,
+          anchorRef: f,
+          title: "Battery Status",
+          content: e.jsxs(e.Fragment, {
+            children: [
+              e.jsxs("p", {
+                children: [
+                  "Battery Level: ",
+                  x,
+                  "%"
+                ]
+              }),
+              e.jsxs("p", {
+                children: [
+                  "Status: ",
+                  w
+                ]
+              })
+            ]
+          }),
+          children: e.jsx("div", {
+            ref: f,
+            className: "flex",
+            onMouseEnter: () => g(true),
+            onMouseLeave: () => g(false),
+            children: e.jsx(K, {
+              size: "md",
+              children: e.jsx($t, {
+                className: "p-2"
+              })
+            })
+          })
+        }),
+        e.jsxs("div", {
+          className: "relative",
+          ref: d.ref,
+          children: [
+            e.jsx(K, {
+              icon: "solar:settings-linear",
+              onClick: d.toggle,
+              size: "md",
+              title: "Settings"
+            }),
+            e.jsx(Jt, {
+              isOpen: d.isOpen,
+              onClose: d.close,
+              onSettings: t,
+              onTabChange: h
+            })
+          ]
+        }),
+        e.jsxs("div", {
+          className: "relative",
+          ref: p.ref,
+          children: [
+            e.jsx(K, {
+              icon: "iconamoon:profile",
+              onClick: p.toggle,
+              size: "md",
+              title: "Profile"
+            }),
+            e.jsx(Gt, {
+              isOpen: p.isOpen,
+              onClose: p.close,
+              onProfile: s,
+              onLogout: n
+            })
+          ]
+        })
+      ]
+    });
+  };
+  $ = {
+    home: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 0.8
+    },
+    dpi: {
+      x: 50,
+      y: 95,
+      rotation: 0,
+      scale: 2
+    },
+    keys: {
+      x: 50,
+      y: 52,
+      rotation: 0,
+      scale: 1
+    },
+    sensor: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1
+    },
+    lighting: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1
+    }
+  };
+  ee = {
+    home: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1.5
+    },
+    lighting: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1.7
+    },
+    keys: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1.8
+    },
+    features: {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1.7
+    }
+  };
+  en = jt({
+    id: "tabStateMachine",
+    initial: "idle",
+    context: {
+      currentTab: "home",
+      previousTab: null,
+      mousePosition: $.home,
+      targetMousePosition: $.home,
+      isTransitioning: false,
+      deviceType: "mouse",
+      panelScrollPositions: {
+        keys: 0,
+        home: 0,
+        dpi: 0,
+        sensor: 0,
+        rgb: 0,
+        lighting: 0,
+        features: 0
+      },
+      panelContentState: {
+        keys: "idle",
+        home: "idle",
+        dpi: "idle",
+        sensor: "idle",
+        rgb: "idle",
+        lighting: "idle",
+        features: "idle"
+      }
+    },
+    states: {
+      idle: {
+        on: {
+          SWITCH_TAB: {
+            target: "transitioning",
+            actions: "prepareTransition"
+          },
+          SAVE_SCROLL_POSITION: {
+            actions: "saveScrollPosition"
+          },
+          SAVE_PANEL_STATE: {
+            actions: "savePanelState"
+          },
+          RESET_STATE: {
+            actions: "resetState"
+          }
+        }
+      },
+      transitioning: {
+        entry: "startTransition",
+        on: {
+          ANIMATION_COMPLETE: {
+            target: "idle",
+            actions: "completeTransition"
+          },
+          SWITCH_TAB: {
+            target: "transitioning",
+            actions: "prepareTransition"
+          }
+        },
+        after: {
+          500: {
+            target: "idle",
+            actions: "completeTransition"
+          }
+        }
+      }
+    }
+  }, {
+    actions: {
+      prepareTransition: O(({ event: t, context: s }) => {
+        if (!t || t.type !== "SWITCH_TAB") return {};
+        const n = t.tabId, i = t.deviceType || s.deviceType || "mouse", o = (i === "keyboard" ? ee : $)[n];
+        return o ? {
+          previousTab: null,
+          currentTab: n,
+          targetMousePosition: o,
+          isTransitioning: true,
+          deviceType: i
+        } : (N.warn("No position defined for tab", {
+          operation: "getPosition",
+          tab: n,
+          deviceType: i
+        }), {});
+      }),
+      startTransition: O(() => ({
+        isTransitioning: true
+      })),
+      completeTransition: O(({ context: t }) => ({
+        mousePosition: t.targetMousePosition || t.mousePosition,
+        isTransitioning: false,
+        previousTab: null
+      })),
+      saveScrollPosition: O(({ context: t, event: s }) => !s || s.type !== "SAVE_SCROLL_POSITION" ? {} : {
+        panelScrollPositions: {
+          ...t.panelScrollPositions,
+          [s.tabId]: s.position
+        }
+      }),
+      savePanelState: O(({ context: t, event: s }) => !s || s.type !== "SAVE_PANEL_STATE" ? {} : {
+        panelContentState: {
+          ...t.panelContentState,
+          [s.tabId]: s.state
+        }
+      }),
+      resetState: O(({ context: t }) => {
+        const s = t.deviceType || "mouse", n = s === "keyboard" ? ee : $;
+        return {
+          currentTab: "home",
+          previousTab: null,
+          mousePosition: n.home,
+          targetMousePosition: n.home,
+          isTransitioning: false,
+          deviceType: s,
+          panelScrollPositions: {
+            keys: 0,
+            home: 0,
+            dpi: 0,
+            sensor: 0,
+            rgb: 0,
+            lighting: 0,
+            features: 0
+          },
+          panelContentState: {
+            keys: "idle",
+            home: "idle",
+            dpi: "idle",
+            sensor: "idle",
+            rgb: "idle",
+            lighting: "idle",
+            features: "idle"
+          }
+        };
+      })
+    }
+  });
+  tn = (t, s = "mouse") => {
+    const n = s === "keyboard" ? ee : $, i = n[t];
+    return i || (N.warn("Position not found for tab, using home position", {
+      operation: "getPositionForTab",
+      tab: t,
+      deviceType: s
+    }), n.home || {
+      x: 50,
+      y: 50,
+      rotation: 0,
+      scale: 1
+    });
+  };
+  sn = {
+    duration: 500,
+    tween: {
+      type: "tween",
+      duration: 0.5,
+      ease: [
+        0.25,
+        0.8,
+        0.25,
+        1
+      ]
+    }
+  };
+  ke = {
+    SAFE_MIN_WIDTH: 0,
+    PADDING_TOP_REM: 1.9375,
+    PADDING_BOTTOM_REM: 1,
+    TOTAL_VERTICAL_PADDING_REM: 2.9375,
+    MAX_WIDTH_VW: 0.9
+  };
+  es = {
+    ...ke,
+    PADDING_TOP_REM: 0,
+    PADDING_BOTTOM_REM: 0,
+    TOTAL_VERTICAL_PADDING_REM: 0
+  };
+  nn = function({ isVisible: t, position: s, maxHeight: n, horizontalPadding: i, panelRef: r, contentRef: o, innerMeasureRef: a }) {
+    const [m, h] = l.useState({
+      scrollPosition: 0,
+      isScrollable: false,
+      availableHeightPx: 0
+    }), [p, d] = l.useState("auto"), [u, y] = l.useState("auto"), [g, f] = l.useState(false), E = l.useRef(null), x = s === "bottom" ? es : ke, w = l.useCallback(() => {
+      if (!a.current || !o.current) return;
+      const S = parseFloat(getComputedStyle(document.documentElement).fontSize), k = `${window.innerWidth}x${window.innerHeight}@${S}`, c = E.current;
+      E.current = k, f(c !== null && c !== k);
+      const b = x.TOTAL_VERTICAL_PADDING_REM * S, j = i / 16 * S * 2, B = a.current.offsetHeight + b;
+      if (y(B), s === "bottom") {
+        d("auto");
+        return;
+      }
+      const Z = a.current.offsetWidth + j, J = Math.max(x.SAFE_MIN_WIDTH, Math.min(window.innerWidth * x.MAX_WIDTH_VW, Z));
+      d(J);
+    }, [
+      x,
+      i,
+      s,
+      a,
+      o
+    ]);
+    l.useLayoutEffect(() => {
+      t && w();
+    }, [
+      t,
+      w
+    ]), l.useEffect(() => {
+      if (!t) return;
+      const S = () => {
+        const j = o.current, C = r.current;
+        if (!j || !C) return;
+        const B = j.scrollHeight, re = s === "left" ? C.clientHeight : window.innerHeight * n / 100, Z = parseFloat(getComputedStyle(document.documentElement).fontSize), J = x.TOTAL_VERTICAL_PADDING_REM * Z, Pe = C.clientHeight, oe = Math.max(0, Math.min(re, Pe) - J - 1), Le = B > oe;
+        h((Re) => ({
+          ...Re,
+          isScrollable: Le,
+          availableHeightPx: oe
+        })), w();
+      };
+      S();
+      let k;
+      const c = () => {
+        clearTimeout(k), k = setTimeout(S, 100);
+      };
+      window.addEventListener("resize", c, {
+        passive: true
+      });
+      const b = new ResizeObserver(() => {
+        S();
+      });
+      return a.current && b.observe(a.current), () => {
+        clearTimeout(k), window.removeEventListener("resize", c), b.disconnect();
+      };
+    }, [
+      t,
+      n,
+      s,
+      x,
+      w,
+      r,
+      o,
+      a
+    ]);
+    const D = l.useCallback((S) => {
+      const k = S.currentTarget.scrollTop;
+      h((c) => ({
+        ...c,
+        scrollPosition: k
+      }));
+    }, []);
+    return l.useEffect(() => {
+      const S = o.current;
+      t && S && (S.scrollTop = m.scrollPosition);
+    }, [
+      t,
+      m.scrollPosition,
+      o
+    ]), {
+      measuredWidth: p,
+      measuredHeight: u,
+      sizeFollowsViewport: g,
+      panelState: m,
+      handleScroll: D,
+      constants: x
+    };
+  };
+  let Ce, ts, ss, ns;
+  Ce = l.createContext(void 0);
+  rn = () => {
+    const t = l.useContext(Ce);
+    if (!t) throw new Error("useTabContext must be used within a BaseLayout");
+    return t;
+  };
+  ts = {
+    sm: "max-w-screen-sm",
+    md: "max-w-screen-md",
+    lg: "max-w-screen-lg",
+    xl: "max-w-screen-xl",
+    "2xl": "max-w-screen-2xl",
+    fluid: "max-w-full",
+    none: ""
+  };
+  ss = {
+    none: "px-0",
+    sm: "px-4",
+    md: "px-4 sm:px-6 lg:px-8",
+    lg: "px-6 sm:px-12",
+    dashboard: "px-4 sm:px-8 xl:px-12"
+  };
+  ns = ({ as: t = "div", size: s = "fluid", centered: n = true, padding: i = "dashboard", className: r = "", children: o, ref: a, ...m }) => {
+    const h = [
+      "w-full",
+      n ? "mx-auto" : "",
+      ts[s],
+      ss[i],
+      r
+    ].filter(Boolean).join(" ");
+    return l.createElement(t, {
+      ref: a,
+      className: h,
+      ...m
+    }, o);
+  };
+  function me({ children: t, activeTab: s, onTabChange: n }) {
+    const i = xt(), [r, o] = l.useState("home"), a = je(), m = l.useCallback(() => a.disconnect(), [
+      a
+    ]), h = _((x) => x.logout), p = s !== void 0 ? s : r, d = n || o, u = () => {
+      d("home");
+    }, y = async () => {
+      await m(), i("/auth");
+    }, g = () => {
+    }, f = () => {
+    };
+    l.useEffect(() => {
+      const x = () => {
+        $e();
+      }, w = () => {
+        document.visibilityState === "visible" && x();
+      };
+      return x(), window.addEventListener("focus", x), document.addEventListener("visibilitychange", w), () => {
+        window.removeEventListener("focus", x), document.removeEventListener("visibilitychange", w);
+      };
+    }, []);
+    const E = async () => {
+      try {
+        await m();
+        const x = typeof Notification < "u" && Notification.permission === "granted";
+        await h(x ? {
+          beforeSignOut: () => we("logout")
+        } : void 0), i("/auth");
+      } catch (x) {
+        N.error("Logout failed", Y(x), {
+          operation: "logout",
+          errorCode: "ERR_AUTH_LOGOUT_FAILED"
+        });
+      }
+    };
+    return e.jsx(ns, {
+      className: "mx-auto flex h-screen max-w-[calc(100vh*16/9)] flex-col bg-black py-4 text-white",
+      padding: "dashboard",
+      size: "none",
+      children: e.jsxs(T, {
+        gap: 8,
+        className: "h-full",
+        fullWidth: true,
+        children: [
+          e.jsx("header", {
+            className: "z-100 shrink-0",
+            children: e.jsxs(M, {
+              gap: 6,
+              align: "center",
+              children: [
+                e.jsx(Dt, {
+                  onClick: y,
+                  className: "shrink-0"
+                }),
+                e.jsx(It, {
+                  className: "shrink-0",
+                  onClick: u
+                }),
+                e.jsx("div", {
+                  className: "flex flex-1 justify-center",
+                  children: e.jsx(Mt, {
+                    activeTab: p,
+                    onTabChange: d,
+                    className: "max-w-6xl"
+                  })
+                }),
+                e.jsx(Qt, {
+                  onSettings: g,
+                  onProfile: f,
+                  onLogout: E,
+                  onTabChange: d,
+                  deviceModel: "Ikarus",
+                  className: "shrink-0"
+                })
+              ]
+            })
+          }),
+          e.jsxs("main", {
+            className: "relative mb-16 flex min-h-0 flex-1",
+            children: [
+              e.jsx(Ce.Provider, {
+                value: l.useMemo(() => ({
+                  activeTab: p,
+                  onTabChange: d
+                }), [
+                  p,
+                  d
+                ]),
+                children: t ?? e.jsx(gt, {
+                  context: {
+                    activeTab: p,
+                    onTabChange: d
+                  }
+                })
+              }),
+              null
+            ]
+          })
+        ]
+      })
+    });
+  }
+  const pe = "root-error-boundary-reload-timestamp", is = 1e4, rs = [
+    "dynamically imported module",
+    "importing a module script failed",
+    "error loading dynamically imported module"
+  ];
+  function xe() {
+    const t = new URL(window.location.href);
+    t.searchParams.set("_r", String(Date.now())), window.location.replace(t.toString());
+  }
+  function os() {
+    const t = ft(), s = wt(t, "An unexpected error occurred"), n = rs.some((i) => s.toLowerCase().includes(i));
+    return l.useEffect(() => {
+      if (!n) return;
+      const i = Date.now();
+      try {
+        const r = window.sessionStorage.getItem(pe), o = r === null ? null : i - Number(r);
+        if (o !== null && Number.isFinite(o) && o >= 0 && o < is) return;
+        window.sessionStorage.setItem(pe, String(i));
+      } catch {
+      }
+      xe();
+    }, [
+      n
+    ]), e.jsx("div", {
+      className: "flex min-h-screen items-center justify-center p-8",
+      children: e.jsxs("div", {
+        className: "max-w-xl text-center",
+        children: [
+          e.jsx("h2", {
+            className: "mb-2 text-2xl font-semibold",
+            children: "Something went wrong"
+          }),
+          e.jsx("pre", {
+            className: "text-sm whitespace-pre-wrap text-red-600",
+            children: s
+          }),
+          e.jsx("button", {
+            className: "mt-6 rounded-md bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+            onClick: xe,
+            type: "button",
+            children: "Refresh Application"
+          })
+        ]
+      })
+    });
+  }
+  ge = class extends l.Component {
+    constructor(s) {
+      super(s), this.state = {
+        hasError: false
+      };
+    }
+    static getDerivedStateFromError(s) {
+      return {
+        hasError: true,
+        error: s
+      };
+    }
+    componentDidCatch(s, n) {
+      N.error("ErrorBoundary caught an error", Y(s), {
+        operation: "ErrorBoundary",
+        errorInfo: n
+      }), He(s, {
+        source: "react",
+        operationName: "ErrorBoundary",
+        extraBreadcrumb: {
+          at: (/* @__PURE__ */ new Date()).toISOString(),
+          category: "lifecycle",
+          name: "react.component_stack",
+          data: {
+            componentStack: n.componentStack
+          }
+        }
+      }), this.props.onError?.(s, n);
+    }
+    render() {
+      return this.state.hasError ? this.props.fallback ? this.props.fallback : e.jsxs(T, {
+        align: "center",
+        justify: "center",
+        className: `p-8 text-center ${this.props.className || ""}`,
+        children: [
+          e.jsx("h2", {
+            className: "mb-2 text-xl font-bold text-white",
+            children: "Something went wrong"
+          }),
+          e.jsx("p", {
+            className: "mb-4 text-zinc-400",
+            children: this.state.error?.message || "An unexpected error occurred"
+          }),
+          e.jsx(U, {
+            onClick: () => this.setState({
+              hasError: false
+            }),
+            children: "Try again"
+          }),
+          false
+        ]
+      }) : this.props.children;
+    }
+  };
+  const as = "clamp(16px, min(0.9vw, 1.6vh), 19px)";
+  function Ee() {
+    l.useLayoutEffect(() => {
+      const t = document.documentElement, s = t.style.fontSize;
+      return t.style.fontSize = as, () => {
+        t.style.fontSize = s;
+      };
+    }, []);
+  }
+  function cs() {
+    return Ee(), e.jsx("div", {
+      className: "fixed inset-0 z-1500 flex min-h-screen items-center justify-center bg-black",
+      children: e.jsx(se, {
+        size: "lg",
+        text: "Checking your setup\u2026"
+      })
+    });
+  }
+  function ls({ children: t, testId: s }) {
+    return Ee(), e.jsxs("div", {
+      className: "fixed inset-0 z-1500 overflow-hidden bg-black text-white",
+      children: [
+        e.jsx("div", {
+          className: "pointer-events-none fixed inset-0",
+          children: e.jsx(St, {
+            speed: 5,
+            scale: 1,
+            color: "#a578fd",
+            noiseIntensity: 1.5,
+            rotation: 0
+          })
+        }),
+        e.jsx("div", {
+          className: "relative z-10 h-full overflow-y-auto",
+          children: e.jsxs("div", {
+            className: "flex min-h-full flex-col",
+            children: [
+              e.jsx("header", {
+                className: "shrink-0 p-6 sm:px-10",
+                children: e.jsx("img", {
+                  src: "/logos/kreo-logo-purple.svg",
+                  alt: "Kreo",
+                  className: "h-9 w-auto brightness-0 invert"
+                })
+              }),
+              e.jsx("main", {
+                className: "flex flex-1 items-center justify-center px-4 py-8",
+                children: t
+              }),
+              e.jsx("footer", {
+                className: "shrink-0 px-4 pb-4",
+                children: e.jsxs("div", {
+                  className: "flex flex-wrap items-center justify-center gap-x-6 text-sm text-white/70",
+                  children: [
+                    e.jsx("a", {
+                      href: "/terms",
+                      className: "focus-ring inline-flex min-h-11 items-center rounded-md px-2 transition-colors hover:text-white",
+                      children: "Terms of service"
+                    }),
+                    e.jsx("a", {
+                      href: "/privacy",
+                      className: "focus-ring inline-flex min-h-11 items-center rounded-md px-2 transition-colors hover:text-white",
+                      children: "Privacy policy"
+                    }),
+                    e.jsx("span", {
+                      className: "inline-flex min-h-11 items-center px-2",
+                      children: "\xA9 2026 Kreo"
+                    })
+                  ]
+                })
+              })
+            ]
+          })
+        })
+      ]
+    });
+  }
+  function _e({ title: t, subtitle: s, children: n, testId: i }) {
+    return e.jsx(ls, {
+      testId: i,
+      children: e.jsxs("div", {
+        className: "flex w-full max-w-2xl flex-col items-center gap-8 rounded-2xl border-[0.3rem] border-white/10 bg-black/75 px-6 py-10 text-center backdrop-blur-lg sm:px-10 sm:py-12",
+        children: [
+          e.jsxs("div", {
+            className: "flex flex-col items-center gap-4",
+            children: [
+              e.jsx("h1", {
+                className: "text-4xl/tight font-extrabold text-white sm:text-5xl/tight",
+                children: t
+              }),
+              s && e.jsx("p", {
+                className: "max-w-xl text-lg text-white/80",
+                children: s
+              })
+            ]
+          }),
+          n
+        ]
+      })
+    });
+  }
+  function ds() {
+    return e.jsx(_e, {
+      testId: "mobile-gate",
+      title: "Kontrol needs a desktop",
+      subtitle: "Kontrol configures your Kreo devices over a wired USB connection using WebHID, which is only available on a desktop or laptop computer.",
+      children: e.jsxs("div", {
+        className: "flex flex-col gap-2 text-sm text-white/60",
+        children: [
+          e.jsx("p", {
+            children: "Open Kontrol on your computer to pick up where you left off."
+          }),
+          e.jsx("p", {
+            children: "Supports Chromium-based browsers: Chrome, Edge, Opera, Brave, Vivaldi"
+          })
+        ]
+      })
+    });
+  }
+  const us = [
+    {
+      id: "chrome",
+      name: "Google Chrome",
+      url: "https://www.google.com/chrome/",
+      recommended: true
+    },
+    {
+      id: "edge",
+      name: "Microsoft Edge",
+      url: "https://www.microsoft.com/edge"
+    },
+    {
+      id: "brave",
+      name: "Brave",
+      url: "https://brave.com/download/"
+    },
+    {
+      id: "opera",
+      name: "Opera",
+      url: "https://www.opera.com/download"
+    },
+    {
+      id: "vivaldi",
+      name: "Vivaldi",
+      url: "https://vivaldi.com/download/"
+    }
+  ], De = "focus-ring inline-flex w-full items-center justify-center rounded-2xl text-white transition-colors", hs = `${De} h-16 bg-purple-500 text-xl font-semibold hover:bg-purple-600`, ms = `${De} h-14 border-[0.1875rem] border-purple-500 text-base font-medium hover:bg-purple-500/10`;
+  function ps() {
+    return e.jsxs(_e, {
+      testId: "unsupported-browser-gate",
+      title: "This browser isn't supported",
+      subtitle: e.jsxs(e.Fragment, {
+        children: [
+          "Kontrol talks to your Kreo devices using",
+          " ",
+          e.jsx("span", {
+            className: "font-medium text-white",
+            children: "WebHID"
+          }),
+          ", which this browser doesn't support. Switch to one of these to continue:"
+        ]
+      }),
+      children: [
+        e.jsx("ul", {
+          className: "grid w-full max-w-96 grid-cols-1 gap-3 sm:max-w-lg sm:grid-cols-2",
+          children: us.map((t) => e.jsx("li", {
+            className: t.recommended ? "sm:col-span-2" : void 0,
+            children: e.jsx("a", {
+              href: t.url,
+              target: "_blank",
+              rel: "noreferrer noopener",
+              className: t.recommended ? hs : ms,
+              children: t.name
+            })
+          }, t.id))
+        }),
+        e.jsxs("p", {
+          className: "max-w-xl text-sm text-white/60",
+          children: [
+            "Prefer to stay on this browser? Install the",
+            " ",
+            e.jsx("span", {
+              className: "text-white/80",
+              children: "Kontrol desktop daemon"
+            }),
+            " to reach your devices without WebHID."
+          ]
+        })
+      ]
+    });
+  }
+  function xs({ command: t, className: s = "" }) {
+    const [n, i] = l.useState(false), r = () => {
+      const o = globalThis.navigator?.clipboard;
+      if (!o?.writeText) {
+        N.debug("[environment-gate] clipboard API unavailable");
+        return;
+      }
+      o.writeText(t).then(() => {
+        i(true), globalThis.setTimeout(() => i(false), 2e3);
+      }).catch((a) => {
+        N.debug("[environment-gate] clipboard write failed", {
+          error: a
+        });
+      });
+    };
+    return e.jsxs(M, {
+      align: "center",
+      justify: "between",
+      gap: 3,
+      className: `w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 ${s}`,
+      children: [
+        e.jsx("code", {
+          className: "overflow-x-auto font-mono text-sm whitespace-nowrap text-white/90",
+          children: t
+        }),
+        e.jsx("button", {
+          type: "button",
+          onClick: r,
+          "aria-label": "Copy command to clipboard",
+          className: "focus-ring shrink-0 rounded-md border border-white/20 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10",
+          children: n ? "Copied" : "Copy"
+        })
+      ]
+    });
+  }
+  const gs = "https://kontrol.kreo-tech.com/linux/install.sh", fs = `curl -fsSL ${gs} | sh`, Ie = "kontrol.linuxUdev.dismissed";
+  function bs() {
+    try {
+      return globalThis.localStorage?.getItem(Ie) === "1";
+    } catch (t) {
+      return N.debug("[environment-gate] failed to read udev dismissal", {
+        error: t
+      }), false;
+    }
+  }
+  function vs() {
+    try {
+      globalThis.localStorage?.setItem(Ie, "1");
+    } catch (t) {
+      N.debug("[environment-gate] failed to persist udev dismissal", {
+        error: t
+      });
+    }
+  }
+  const W = mt((t, s) => ({
+    dismissed: bs(),
+    forcedOpen: false,
+    isVisible: () => {
+      const { dismissed: n, forcedOpen: i } = s();
+      return i || !n;
+    },
+    dismiss: () => {
+      vs(), t({
+        dismissed: true,
+        forcedOpen: false
+      });
+    },
+    forceOpen: () => t({
+      forcedOpen: true
+    })
+  }));
+  on = function() {
+    W.getState().forceOpen();
+  };
+  function ys() {
+    const t = W((r) => r.dismissed), s = W((r) => r.forcedOpen), n = W((r) => r.dismiss);
+    return s || !t ? e.jsx(ne, {
+      zIndex: 1400,
+      children: e.jsx("div", {
+        className: "fixed inset-x-0 bottom-0 z-1400 border-t border-white/10 bg-zinc-900/95 p-4 backdrop-blur-md",
+        children: e.jsx("div", {
+          className: "mx-auto max-w-3xl",
+          children: e.jsxs(M, {
+            gap: 4,
+            align: "start",
+            justify: "between",
+            children: [
+              e.jsxs(T, {
+                gap: 3,
+                align: "start",
+                className: "min-w-0 flex-1",
+                children: [
+                  e.jsxs(T, {
+                    gap: 1,
+                    align: "start",
+                    children: [
+                      e.jsx("span", {
+                        className: "text-sm font-semibold text-white",
+                        children: "Using Kontrol on Linux?"
+                      }),
+                      e.jsx("span", {
+                        className: "text-sm text-white/60",
+                        children: "Your devices need udev rules to be reachable. Run this once in a terminal to grant access:"
+                      })
+                    ]
+                  }),
+                  e.jsx(xs, {
+                    command: fs
+                  })
+                ]
+              }),
+              e.jsx("button", {
+                type: "button",
+                onClick: n,
+                "aria-label": "Dismiss Linux setup notice",
+                className: "focus-ring shrink-0 rounded-md px-2 py-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white",
+                children: "\u2715"
+              })
+            ]
+          })
+        })
+      })
+    }) : null;
+  }
+  function ws({ children: t }) {
+    const s = ie(), { state: n, os: i } = Ke();
+    if (We.includes(s.pathname)) return e.jsx(e.Fragment, {
+      children: t
+    });
+    switch (n.kind) {
+      case "resolving":
+        return e.jsx(cs, {});
+      case "mobile":
+        return e.jsx(ds, {});
+      case "unsupported":
+        return e.jsx(ps, {});
+      case "ok":
+        return e.jsxs(e.Fragment, {
+          children: [
+            i === "linux" && e.jsx(ys, {}),
+            t
+          ]
+        });
+    }
+  }
+  const R = () => e.jsx(se, {
+    fullScreen: true,
+    text: "Loading..."
+  });
+  function js({ className: t = "" }) {
+    const [s, n] = l.useState(false), i = l.useRef(null), { os: r, name: o } = l.useMemo(() => Ue(), []), a = () => {
+      const m = "w-[1.4vh] h-[1.4vh] text-white";
+      switch (r) {
+        case "windows":
+          return e.jsx("svg", {
+            width: "14",
+            height: "14",
+            viewBox: "0 0 14 14",
+            fill: "none",
+            className: m,
+            children: e.jsx("path", {
+              d: "M0 0h6v6H0V0zm7 0h7v6H7V0zM0 7h6v7H0V7zm7 0h7v7H7V7z",
+              fill: "currentColor"
+            })
+          });
+        case "macos":
+          return e.jsx("svg", {
+            width: "14",
+            height: "14",
+            viewBox: "0 0 14 14",
+            fill: "none",
+            className: m,
+            children: e.jsx("path", {
+              d: "M12.5 1.5c-.3 0-.5.2-.5.5v9c0 .3.2.5.5.5h1c.3 0 .5-.2.5-.5V2c0-.3-.2-.5-.5-.5h-1zM1.5 1.5c-.3 0-.5.2-.5.5v9c0 .3.2.5.5.5h1c.3 0 .5-.2.5-.5V2c0-.3-.2-.5-.5-.5h-1z",
+              fill: "currentColor"
+            })
+          });
+        case "linux":
+          return e.jsx("svg", {
+            width: "14",
+            height: "14",
+            viewBox: "0 0 14 14",
+            fill: "none",
+            className: m,
+            children: e.jsx("path", {
+              d: "M7 1L1 4v6l6 3 6-3V4L7 1zM2 5l5-2.5L12 5v4l-5 2.5L2 9V5z",
+              fill: "currentColor"
+            })
+          });
+        default:
+          return null;
+      }
+    };
+    return e.jsx(te, {
+      isVisible: s,
+      anchorRef: i,
+      title: "Operating System Support Disclaimer",
+      content: e.jsxs(e.Fragment, {
+        children: [
+          e.jsx("p", {
+            children: "Device compatibility may vary depending on your operating system and browser. Some features or devices might not function as expected \u2014 or at all \u2014 on certain platforms. We are actively working to expand support, but full functionality is not guaranteed across all systems during the beta period."
+          }),
+          e.jsx("p", {
+            children: "For the best experience, please refer to our recommended OS and browser configurations."
+          })
+        ]
+      }),
+      children: e.jsxs("div", {
+        ref: i,
+        "data-os": o,
+        className: `panel-glass flex items-center justify-center gap-[0.8vh] rounded-[1.6vh] px-[1.6vh] py-[0.8vh] shadow-[0_0.4vh_1.2vh_rgba(0,0,0,0.1)] transition-colors duration-200 ${s ? "bg-white/15" : ""} ${t}`,
+        onMouseEnter: () => n(true),
+        onMouseLeave: () => n(false),
+        style: {
+          transform: "scale(1)",
+          transformOrigin: "bottom right"
+        },
+        children: [
+          a(),
+          e.jsx("span", {
+            className: "font-sans text-[1.4vh] font-bold tracking-widest text-white uppercase",
+            children: o
+          })
+        ]
+      })
+    });
+  }
+  function Ss({ className: t = "" }) {
+    const [s, n] = l.useState(false), i = l.useRef(null);
+    return e.jsx(te, {
+      isVisible: s,
+      anchorRef: i,
+      title: "Beta Disclaimer",
+      content: e.jsxs(e.Fragment, {
+        children: [
+          e.jsx("p", {
+            children: "This web application is currently in its beta stage. Features, functionality, and device compatibility (including mouse and keyboard configurations) are still being refined and may change without notice. Use at your own discretion \u2014 data or settings may be affected during updates or testing."
+          }),
+          e.jsx("p", {
+            children: "Thank you for helping us improve through your feedback."
+          })
+        ]
+      }),
+      children: e.jsx("div", {
+        ref: i,
+        className: `panel-glass flex items-center justify-center rounded-[1.6vh] px-[1.6vh] py-[0.8vh] shadow-[0_0.4vh_1.2vh_rgba(0,0,0,0.1)] transition-colors duration-200 ${s ? "bg-white/15" : ""} ${t}`,
+        onMouseEnter: () => n(true),
+        onMouseLeave: () => n(false),
+        style: {
+          transform: "scale(1)",
+          transformOrigin: "bottom right"
+        },
+        children: e.jsx("span", {
+          className: "font-sans text-[1.4vh] font-bold tracking-widest text-white uppercase",
+          children: "BETA"
+        })
+      })
+    });
+  }
+  const Ns = () => {
+    const t = ie();
+    return [
+      "/privacy",
+      "/terms"
+    ].includes(t.pathname) ? null : e.jsx(ne, {
+      zIndex: 1e3,
+      isVisible: true,
+      children: e.jsxs(M, {
+        align: "center",
+        gap: 4,
+        className: "pointer-events-none fixed right-[2vh] bottom-[2vh]",
+        children: [
+          e.jsx(js, {
+            className: "pointer-events-auto"
+          }),
+          e.jsx(Ss, {
+            className: "pointer-events-auto"
+          })
+        ]
+      })
+    });
+  }, Ts = [
+    "/privacy",
+    "/terms"
+  ];
+  function ks() {
+    const { pathname: t } = ie(), s = I((a) => a.analytics), n = I((a) => a.diagnostics), i = I((a) => a.sessionRecording), r = I((a) => a.setAll);
+    return [
+      s,
+      n,
+      i
+    ].every((a) => a !== "unset") || Ts.includes(t) ? null : e.jsx(ne, {
+      zIndex: 1500,
+      children: e.jsx("div", {
+        role: "region",
+        "aria-label": "Data sharing choices",
+        className: "panel-glass fixed right-[2vh] bottom-[7vh] z-1500 w-120 max-w-[calc(100vw-4vh)] rounded-3xl p-[2vh] shadow-[0_0.4vh_1.2vh_rgba(0,0,0,0.1)]",
+        children: e.jsx("div", {
+          children: e.jsxs(T, {
+            gap: 3,
+            align: "start",
+            children: [
+              e.jsx("span", {
+                className: "text-sm font-semibold text-white",
+                children: "Help improve Kontrol?"
+              }),
+              e.jsx("span", {
+                className: "text-sm text-white/60",
+                children: "All three are optional and off by default. Kontrol works the same either way \u2014 turn on whatever you are happy to share."
+              }),
+              e.jsx(T, {
+                gap: 1,
+                align: "start",
+                children: V.map((a) => e.jsxs("span", {
+                  className: "text-sm text-white/50",
+                  children: [
+                    e.jsx("span", {
+                      className: "text-white/70",
+                      children: G[a].label
+                    }),
+                    " ",
+                    "\u2014 ",
+                    G[a].description
+                  ]
+                }, a))
+              }),
+              e.jsxs(T, {
+                gap: 2,
+                align: "stretch",
+                fullWidth: true,
+                children: [
+                  e.jsx(U, {
+                    variant: "secondary",
+                    onClick: () => r("denied"),
+                    children: "Only what's needed"
+                  }),
+                  e.jsx(U, {
+                    onClick: () => r("granted"),
+                    children: "Share all three"
+                  })
+                ]
+              }),
+              e.jsx(Se, {
+                to: "/privacy",
+                className: "focus-ring rounded-md text-sm text-purple-300 transition-colors hover:text-purple-200",
+                children: "Read the privacy policy"
+              }),
+              e.jsx("span", {
+                className: "text-sm text-white/40",
+                children: "You can change this any time in Settings \u2192 Privacy and data."
+              })
+            ]
+          })
+        })
+      })
+    });
+  }
+  const Q = l.lazy(() => L(() => import("./auth-pages-BUX4meRU.js").then((t) => t.A), __vite__mapDeps([0,1,2,3,4,5,6,7,8,9]))), fe = l.lazy(() => L(() => import("./Dashboard-CAYaDoua.js"), __vite__mapDeps([10,1,2,3,5,6,7,8,9,4])).then((t) => ({
+    default: t.Dashboard
+  }))), Cs = l.lazy(() => L(() => import("./app-state-nWP5Q0VL.js").then(async (m) => {
+    await m.__tla;
+    return m;
+  }).then((t) => t.f), __vite__mapDeps([5,1,2,3,6,7,8,9,4])).then((t) => ({
+    default: t.MorphingCard
+  }))), Es = l.lazy(() => L(() => import("./InitializeContent-VgRGtqlz.js"), __vite__mapDeps([11,1,2,3,5,6,7,8,9,4])).then((t) => ({
+    default: t.InitializeContent
+  }))), _s = l.lazy(() => L(() => import("./auth-pages-BUX4meRU.js").then((t) => t.R), __vite__mapDeps([0,1,2,3,4,5,6,7,8,9])).then((t) => ({
+    default: t.ResetPassword
+  }))), Ds = l.lazy(() => L(() => import("./PrivacyPolicy-D9ZErecN.js"), __vite__mapDeps([12,1,2,3,13])).then((t) => ({
+    default: t.PrivacyPolicy
+  }))), Is = l.lazy(() => L(() => import("./TermsOfService-fcCXKY14.js"), __vite__mapDeps([14,1,2,3,13])).then((t) => ({
+    default: t.TermsOfService
+  }))), Ps = l.lazy(() => L(() => import("./CatchAllRedirect-DZraJLva.js"), __vite__mapDeps([15,1,2,3,4,5,6,7,8,9])).then((t) => ({
+    default: t.CatchAllRedirect
+  }))), Ls = [], Rs = bt([
+    {
+      element: e.jsxs(ws, {
+        children: [
+          e.jsx(Ge, {}),
+          e.jsx(Ns, {}),
+          e.jsx(ks, {})
+        ]
+      }),
+      errorElement: e.jsx(os, {}),
+      children: [
+        {
+          path: "/",
+          element: e.jsx(me, {
+            children: e.jsx(ge, {
+              children: e.jsx(l.Suspense, {
+                fallback: e.jsx(R, {}),
+                children: e.jsx(fe, {})
+              })
+            })
+          })
+        },
+        {
+          path: "dashboard",
+          element: e.jsx(me, {
+            children: e.jsx(ge, {
+              children: e.jsx(l.Suspense, {
+                fallback: e.jsx(R, {}),
+                children: e.jsx(fe, {})
+              })
+            })
+          })
+        },
+        {
+          path: "auth",
+          element: e.jsx(Q, {
+            children: e.jsx(l.Suspense, {
+              fallback: e.jsx(R, {}),
+              children: e.jsx(Cs, {})
+            })
+          })
+        },
+        {
+          path: "initialize",
+          element: e.jsx(Q, {
+            children: e.jsx(l.Suspense, {
+              fallback: e.jsx(R, {}),
+              children: e.jsx(Es, {})
+            })
+          })
+        },
+        {
+          path: "reset-password",
+          element: e.jsx(Q, {
+            children: e.jsx(l.Suspense, {
+              fallback: e.jsx(R, {}),
+              children: e.jsx(_s, {})
+            })
+          })
+        },
+        {
+          path: "privacy",
+          element: e.jsx(l.Suspense, {
+            fallback: e.jsx(R, {}),
+            children: e.jsx(Ds, {})
+          })
+        },
+        {
+          path: "terms",
+          element: e.jsx(l.Suspense, {
+            fallback: e.jsx(R, {}),
+            children: e.jsx(Is, {})
+          })
+        },
+        ...Ls
+      ]
+    },
+    {
+      path: "*",
+      element: e.jsx(l.Suspense, {
+        fallback: e.jsx(R, {}),
+        children: e.jsx(Ps, {})
+      })
+    }
+  ]), Os = () => {
+    const { busy: t, operation: s } = Ye(), { state: n } = qe(), i = n === "connecting", r = n === "idle" || n === "error", [o, a] = le.useState(false);
+    le.useEffect(() => {
+      if (!t) {
+        a(false);
+        return;
+      }
+      const p = setTimeout(() => a(true), 200);
+      return () => clearTimeout(p);
+    }, [
+      t
+    ]);
+    const m = i || o;
+    let h = "Loading...";
+    return r ? h = "Device Offline" : i ? h = "Connecting..." : o && (h = s || "Processing..."), e.jsx(se, {
+      fullScreen: true,
+      visible: m,
+      text: h
+    });
+  };
+  function be() {
+    Ze().catch(() => {
+    }), Je().catch(() => {
+    });
+  }
+  function As() {
+    const t = _((s) => s.user?.uid);
+    return l.useEffect(() => {
+      const s = Xe((n) => {
+        const i = Qe(n);
+        et("browser_received", i.receiptToken).catch(() => {
+        }), tt(i).catch(() => {
+        });
+      });
+      return () => s?.();
+    }, []), l.useEffect(() => {
+      t && be();
+    }, [
+      t
+    ]), l.useEffect(() => {
+      if (!t) return;
+      const s = () => {
+        document.visibilityState === "visible" && be();
+      };
+      return document.addEventListener("visibilitychange", s), () => document.removeEventListener("visibilitychange", s);
+    }, [
+      t
+    ]), null;
+  }
+  const ve = "[FrontendTelemetryRuntime]";
+  let F = null;
+  function zs() {
+    const t = _((h) => h.user?.uid ?? null), s = I((h) => h.analytics === "granted"), n = je(), i = st(), r = l.useRef(null), o = l.useRef(null), a = l.useRef(null), m = l.useRef(null);
+    return l.useEffect(() => {
+      if (F && (clearTimeout(F), F = null), !t) {
+        v.destroy();
+        return;
+      }
+      s ? v.init(t).catch((c) => {
+        N.debug(`${ve} telemetry init failed`, {
+          error: c instanceof Error ? c.message : String(c)
+        });
+      }) : v.destroy();
+      let h = false;
+      r.current = null, o.current = null, a.current = null, m.current = null;
+      const p = () => {
+        const c = n.getConnectionStatus(), b = o.current;
+        b !== c.state && (o.current = c.state, c.state === "connecting" && v.startSessionForConnect(), v.track("webhid.connection_event", {
+          previousState: b,
+          state: c.state,
+          error: c.error,
+          backendDeviceId: r.current
+        }), c.state === "connecting" ? v.track("webhid.request_device", {
+          backendDeviceId: r.current
+        }) : c.state === "connected" ? v.track("webhid.device_open", {
+          backendDeviceId: r.current
+        }) : c.state === "idle" && b === "connected" && v.track("webhid.device_close", {
+          backendDeviceId: r.current
+        }), (c.state === "idle" || c.state === "error") && v.endSession());
+      }, d = () => {
+        const c = i.getDeviceInfo();
+        if (!c) return;
+        const b = Bs(c.state, "online");
+        if (b !== null && b !== a.current) {
+          const C = a.current;
+          a.current = b, v.track("device.status_change", {
+            status: b ? "online" : "offline",
+            previousStatus: C === null ? null : C ? "online" : "offline",
+            backendDeviceId: r.current,
+            ...H(c)
+          });
+        }
+        const j = Fs(c.state, "activeProfile");
+        if (j !== null && j !== m.current) {
+          const C = m.current;
+          m.current = j, C !== null && v.track("device.profile_switch", {
+            previousProfile: C,
+            activeProfile: j,
+            backendDeviceId: r.current,
+            ...H(c)
+          });
+        }
+      }, u = (c) => {
+        const b = {
+          dispatchKey: c.dispatchKey,
+          durationMs: Math.round(c.durationMs),
+          backendDeviceId: r.current
+        };
+        if (c.phase === "success") {
+          v.track("operation.complete", b);
+          return;
+        }
+        if (c.errorKind === "capability-absent" || c.errorKind === "device-offline") {
+          const j = n.getLifecycleSnapshot(), C = c.errorKind === "device-offline" ? "OP_PRECONDITION_OFFLINE" : "OP_PRECONDITION_BLOCKED", B = c.errorReason ?? (c.errorKind === "device-offline" ? "Device is offline" : "Operation blocked by missing capability");
+          v.track("operation.precondition_fail", {
+            ...b,
+            errorCode: C,
+            source: "operation",
+            stage: "operation_in_flight",
+            phase: "operation_precondition",
+            transport: j.transport,
+            severity: "warning",
+            recoverable: true,
+            normalizedMessage: B,
+            messageFingerprint: Ms(C, c.errorKind, c.capabilityPath),
+            errorKind: c.errorKind,
+            errorReason: c.errorReason,
+            capabilityPath: c.capabilityPath,
+            snapshot: ye(j),
+            online: j.logicalState === "online",
+            busy: j.logicalState === "busy",
+            connectionStage: j.connectionStage,
+            logicalState: j.logicalState,
+            reachability: j.reachability,
+            driverStage: j.driverStage
+          });
+          return;
+        }
+      }, y = (c) => {
+        c.transitionEvent.eventType === "CONNECT_CLICKED" && v.startSessionForConnect();
+        for (const b of c.telemetry) v.track(b.category, {
+          ...b.data,
+          backendDeviceId: b.data.backendDeviceId ?? r.current
+        });
+      }, g = async ({ deviceId: c, info: b }) => {
+        h || (r.current = c, await v.setDeviceId(c), n.sendLifecycleEvent({
+          type: "DRIVER_READY",
+          backendDeviceId: c
+        }), v.track("device.register", {
+          backendDeviceId: c,
+          ...H(b)
+        }), v.track("device.status_change", {
+          status: "connected",
+          backendDeviceId: c,
+          ...H(b)
+        }), d());
+      }, f = async () => {
+        const c = r.current;
+        c && (v.track("device.status_change", {
+          status: "disconnected",
+          backendDeviceId: c
+        }), r.current = null, a.current = null, m.current = null, await v.setDeviceId(null));
+      }, E = (c) => {
+        v.track("config.change", {
+          backendDeviceId: c.deviceId,
+          configType: c.configType,
+          schemaVersion: c.schemaVersion,
+          changedPathCount: c.changedPaths.length,
+          changedPaths: c.changedPaths.slice(0, 25)
+        });
+      }, x = new nt({
+        deviceManager: n,
+        stateManager: i,
+        onDeviceResolved: g,
+        onDeviceDisconnected: f,
+        onPatchApplied: E,
+        onError: (c) => {
+          N.warn(`${ve} device sync error`, {
+            error: c instanceof Error ? c.message : String(c)
+          });
+        },
+        onSchemaMismatch: () => {
+          const c = n.getLifecycleSnapshot();
+          v.track("machine.error_entered", {
+            errorCode: "DRIVER_SCHEMA_BUILD_FAILED",
+            source: "driver",
+            stage: c.driverStage,
+            phase: "schema_sync",
+            transport: c.transport,
+            severity: "error",
+            recoverable: true,
+            errorName: "SCHEMA_VERSION_MISMATCH",
+            normalizedMessage: "Device schema version mismatch",
+            messageFingerprint: "device-schema-version-mismatch",
+            backendDeviceId: r.current,
+            connectionStage: c.connectionStage,
+            driverStage: c.driverStage,
+            logicalState: c.logicalState,
+            reachability: c.reachability,
+            snapshot: ye(c)
+          });
+        }
+      }), w = n.subscribeToConnectionStatus(p), D = n.subscribeToLifecycle(y), S = i.subscribe(d), k = n.subscribeToDispatchLifecycle(u);
+      return x.start(), p(), d(), () => {
+        h = true, w(), D(), S(), k();
+        const c = x.stop();
+        F = setTimeout(() => {
+          F = null, c.finally(() => {
+            v.destroy();
+          });
+        }, 0);
+      };
+    }, [
+      s,
+      n,
+      i,
+      t
+    ]), null;
+  }
+  function H(t) {
+    return {
+      deviceName: t.deviceName,
+      productName: t.productName,
+      protocol: t.protocol,
+      modelId: t.modelId,
+      firmwareVersion: t.firmwareVersion ?? null,
+      isWireless: t.isWireless,
+      deviceCategory: Vs(t.capabilities, "deviceCategory")
+    };
+  }
+  function ye(t) {
+    return {
+      authStage: t.authStage,
+      initializationStage: t.initializationStage,
+      connectionStage: t.connectionStage,
+      transportStage: t.transportStage,
+      driverStage: t.driverStage,
+      logicalState: t.logicalState,
+      reachability: t.reachability,
+      transport: t.transport,
+      backendDeviceId: t.backendDeviceId
+    };
+  }
+  function Ms(t, s, n) {
+    return [
+      t,
+      s,
+      n ?? "none"
+    ].join(":").toLowerCase().replace(/[^a-z0-9:._-]+/g, "-").slice(0, 160);
+  }
+  function Bs(t, s) {
+    const n = t[s];
+    return typeof n == "boolean" ? n : null;
+  }
+  function Fs(t, s) {
+    const n = t[s];
+    return typeof n == "number" ? n : null;
+  }
+  function Vs(t, s) {
+    const n = t[s];
+    return typeof n == "string" ? n : null;
+  }
+  function $s() {
+    return e.jsx(it, {
+      children: e.jsx(rt, {
+        children: e.jsxs(ot, {
+          children: [
+            e.jsx(As, {}),
+            e.jsx(zs, {}),
+            e.jsx(at, {}),
+            e.jsx(Os, {}),
+            e.jsx(vt, {
+              router: Rs
+            })
+          ]
+        })
+      })
+    });
+  }
+  ct();
+  lt();
+  function Hs() {
+    const t = () => {
+      L(() => import("./daemon-transport-BLXdVhos.js"), __vite__mapDeps([16,6,5,1,2,3,7,8,9,4])).then((n) => {
+        if (n.isDaemonProbeEnabled()) return n.bootstrapDaemonTransport();
+      }).catch(() => {
+      });
+    }, s = window;
+    if (typeof s.requestIdleCallback == "function") {
+      s.requestIdleCallback(t, {
+        timeout: 1500
+      });
+      return;
+    }
+    globalThis.setTimeout(t, 0);
+  }
+  async function Ks() {
+    dt();
+    try {
+      ut() ? await ht() : (_.getState().setInitialized(true), _.getState().setLoading(false), _.getState().setUser(null), _.getState().setAuthStateReceived(true));
+    } catch (t) {
+      N.error("Firebase initialization failed", Y(t), {
+        operation: "firebaseInit"
+      }), _.getState().setInitialized(true), _.getState().setLoading(false), _.getState().setAuthStateReceived(true);
+    }
+    pt.createRoot(document.getElementById("root")).render(e.jsx(l.StrictMode, {
+      children: e.jsx($s, {})
+    })), Hs();
+  }
+  Ks();
+});
+export {
+  sn as A,
+  Ft as C,
+  ge as E,
+  Kt as T,
+  __tla,
+  tn as a,
+  rn as b,
+  Qs as f,
+  At as g,
+  Lt as h,
+  on as s,
+  en as t,
+  nn as u
+};
